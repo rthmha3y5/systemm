@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Политехник Коллеж</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #F7F4EE;
+  --cream2: #EDE9E0;
+  --cream3: #E2DDD3;
+  --sand: #C9BFA8;
+  --warm-gray: #8C8070;
+  --charcoal: #2C2820;
+  --ink: #1A1510;
+  --rust: #B84F2A;
+  --rust-light: #D4632E;
+  --rust-pale: #F0E0D8;
+  --teal: #2A6B6B;
+  --teal-light: #3A8080;
+  --teal-pale: #D8ECEC;
+  --gold: #C4962A;
+  --gold-pale: #F5EDD4;
+  --green: #3B7A57;
+  --green-pale: #D6EDDF;
+  --red: #A33020;
+  --red-pale: #F5DDD8;
+  --white: #FDFCFA;
+  --shadow-sm: 0 1px 3px rgba(28,22,14,.08), 0 1px 2px rgba(28,22,14,.06);
+  --shadow-md: 0 4px 16px rgba(28,22,14,.10), 0 2px 4px rgba(28,22,14,.06);
+  --shadow-lg: 0 12px 40px rgba(28,22,14,.14), 0 4px 12px rgba(28,22,14,.08);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-lg: 18px;
+  --serif: 'DM Serif Display', Georgia, serif;
+  --sans: 'DM Sans', sans-serif;
+  --mono: 'DM Mono', monospace;
+  --border: #D8D2C6;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; background: var(--cream); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.55; }
+input, button, select, textarea { font-family: var(--sans); }
+::-webkit-scrollbar { width: 3px; height: 3px; }
+::-webkit-scrollbar-track { background: var(--cream2); }
+::-webkit-scrollbar-thumb { background: var(--sand); border-radius: 3px; }
+
+/* ─── DECORATIVE PATTERNS ─── */
+.dot-pattern {
+  background-image: radial-gradient(circle, var(--sand) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+.line-pattern {
+  background-image: repeating-linear-gradient(
+    0deg, transparent, transparent 19px, var(--cream3) 19px, var(--cream3) 20px
+  );
+}
+
+/* ─── LOGIN ─── */
+.login-wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: stretch;
+  background: var(--cream);
+}
+.login-side {
+  display: none;
+  width: 45%;
+  background: var(--ink);
+  position: relative;
+  overflow: hidden;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 48px;
+}
+@media(min-width:800px){ .login-side { display: flex; } }
+.login-side-pattern {
+  position: absolute; inset: 0;
+  background-image: radial-gradient(circle at 30% 30%, rgba(196,150,42,.15) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(42,107,107,.12) 0%, transparent 50%);
+}
+.login-side-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+.login-side-quote {
+  position: relative; z-index: 1;
+  font-family: var(--serif);
+  font-size: 32px;
+  color: var(--cream);
+  line-height: 1.3;
+  margin-bottom: 20px;
+}
+.login-side-sub {
+  position: relative; z-index: 1;
+  font-size: 13px; color: var(--sand);
+  font-style: italic; letter-spacing: .5px;
+}
+.login-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+  overflow-y: auto;
+}
+.login-badge {
+  width: 160px; height: 160px;
+}
+.login-badge img { width: 100%; height: 100%; object-fit: cover; }
+.login-heading {
+  font-family: var(--serif);
+  font-size: 28px;
+  color: var(--ink);
+  margin-bottom: 4px;
+  text-align: center;
+}
+.login-subtext {
+  font-size: 13px; color: var(--warm-gray);
+  text-align: center; margin-bottom: 32px;
+}
+.login-card {
+  width: 100%; max-width: 400px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-md);
+}
+.tab-strip {
+  display: flex;
+  background: var(--cream2);
+  border-radius: var(--radius-sm);
+  padding: 4px;
+  margin-bottom: 24px;
+  gap: 4px;
+}
+.tab-btn {
+  flex: 1; padding: 9px;
+  border: none; border-radius: 6px;
+  font-size: 13px; font-weight: 600;
+  cursor: pointer;
+  background: transparent; color: var(--warm-gray);
+  transition: all .2s;
+}
+.tab-btn.active {
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+.role-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+.role-btn {
+  padding: 16px 8px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border);
+  background: var(--cream);
+  color: var(--warm-gray);
+  cursor: pointer;
+  font-size: 13px; font-weight: 600;
+  text-align: center;
+  transition: all .2s;
+}
+.role-btn.active {
+  border-color: var(--rust);
+  color: var(--rust);
+  background: var(--rust-pale);
+}
+.role-icon { font-size: 28px; display: block; margin-bottom: 6px; }
+.fl { font-size: 11px; color: var(--warm-gray); margin-bottom: 6px; display: block; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; }
+.fi {
+  width: 100%;
+  padding: 11px 14px;
+  background: var(--cream);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  font-size: 14px;
+  margin-bottom: 12px;
+  outline: none;
+  transition: border-color .15s, box-shadow .15s;
+  -webkit-appearance: none;
+}
+.fi:focus { border-color: var(--rust); box-shadow: 0 0 0 3px rgba(184,79,42,.12); }
+.fi::placeholder { color: var(--sand); }
+select.fi { appearance: auto; -webkit-appearance: auto; }
+textarea.fi { resize: vertical; min-height: 80px; margin-bottom: 12px; }
+.btn-primary {
+  background: var(--ink);
+  color: var(--cream);
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 13px 20px;
+  font-weight: 600; font-size: 14px;
+  width: 100%; cursor: pointer;
+  transition: all .15s;
+  letter-spacing: .2px;
+  position: relative; overflow: hidden;
+}
+.btn-primary:hover { background: var(--charcoal); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+.btn-primary:active { transform: none; }
+.btn-primary::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,.06) 0%, transparent 60%);
+}
+.btn-ghost {
+  background: transparent;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 16px;
+  color: var(--warm-gray);
+  cursor: pointer; font-size: 13px; font-weight: 500;
+  transition: all .15s;
+}
+.btn-ghost:hover { border-color: var(--charcoal); color: var(--ink); }
+.err-box {
+  background: var(--red-pale);
+  border: 1px solid rgba(163,48,32,.25);
+  border-radius: var(--radius-sm);
+  padding: 10px 13px;
+  font-size: 13px; color: var(--red);
+  margin-bottom: 12px;
+}
+.login-hint { font-size: 11px; color: var(--sand); text-align: center; margin-top: 12px; }
+
+/* ─── LAYOUT ─── */
+.app-wrap { display: flex; flex-direction: column; height: 100vh; }
+
+/* ─── HEADER ─── */
+.header {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 0 20px;
+  height: 60px;
+  display: flex; align-items: center; gap: 12px;
+  position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 1px 0 var(--border), var(--shadow-sm);
+}
+.header-logo-wrap { cursor: pointer; flex-shrink: 0; }
+.header-logo {
+  width: 38px; height: 38px;
+  border-radius: 9px; overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--cream);
+}
+.header-logo img { width: 100%; height: 100%; object-fit: cover; }
+.header-title-block { flex: 1; min-width: 0; }
+.header-title { font-family: var(--serif); font-size: 17px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.header-subtitle { font-size: 10px; color: var(--warm-gray); letter-spacing: .3px; }
+.header-user {
+  display: flex; align-items: center; gap: 9px;
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 40px;
+  padding: 5px 12px 5px 5px;
+  cursor: pointer;
+  transition: border-color .15s;
+  flex-shrink: 0;
+}
+.header-user:hover { border-color: var(--rust); }
+.h-avatar {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--cream2);
+  overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.h-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.h-name { font-size: 12px; font-weight: 600; color: var(--charcoal); max-width: 80px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ─── NAV ─── */
+.nav {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 0 16px;
+  gap: 0;
+}
+.nav::-webkit-scrollbar { display: none; }
+.nav-btn {
+  padding: 14px 16px;
+  border: none; background: transparent;
+  color: var(--warm-gray);
+  font-size: 13px; font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: all .15s;
+  display: flex; align-items: center; gap: 6px;
+  flex-shrink: 0;
+  margin-bottom: -1px;
+  letter-spacing: .1px;
+}
+.nav-btn:hover { color: var(--charcoal); }
+.nav-btn.active { color: var(--rust); border-bottom-color: var(--rust); font-weight: 600; }
+.nav-btn .nb-icon { font-size: 14px; }
+
+/* ─── CONTENT ─── */
+.content { padding: 24px 20px; max-width: 940px; margin: 0 auto; flex: 1; overflow-y: auto; }
+@media(max-width:360px){ .content { padding: 16px 12px; } }
+
+/* ─── PAGE TITLE ─── */
+.page-header {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  margin-bottom: 24px; gap: 12px;
+}
+.page-title { font-family: var(--serif); font-size: 28px; color: var(--ink); line-height: 1.1; }
+.page-title-sub { font-size: 12px; color: var(--warm-gray); margin-top: 3px; }
+
+/* ─── CARDS ─── */
+.card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-sm);
+}
+.card-title {
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .8px;
+  color: var(--warm-gray);
+  margin-bottom: 14px;
+  display: flex; align-items: center; gap: 6px;
+}
+.card-title span { font-size: 14px; }
+
+/* ─── STATS GRID ─── */
+.stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 20px; }
+@media(min-width:500px){ .stats-grid { grid-template-columns: repeat(4, 1fr); } }
+.stat-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  box-shadow: var(--shadow-sm);
+  position: relative; overflow: hidden;
+  transition: transform .15s, box-shadow .15s;
+}
+.stat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.stat-card-accent {
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 3px;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.stat-icon { font-size: 22px; margin-bottom: 10px; }
+.stat-value { font-family: var(--serif); font-size: 30px; color: var(--ink); line-height: 1; }
+.stat-label { font-size: 11px; color: var(--warm-gray); margin-top: 4px; font-weight: 500; }
+
+/* ─── STUDENT LIST ─── */
+.student-row {
+  display: flex; align-items: center; gap: 12px;
+  padding: 13px 16px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: all .15s;
+  box-shadow: var(--shadow-sm);
+}
+.student-row:hover { border-color: var(--rust); transform: translateX(2px); box-shadow: var(--shadow-md); }
+.s-avatar {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--cream2);
+  border: 2px solid var(--border);
+  overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px; flex-shrink: 0;
+}
+.s-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.s-name { font-weight: 600; font-size: 14px; color: var(--ink); }
+.s-meta { font-size: 11px; color: var(--warm-gray); margin-top: 2px; }
+.s-badge { font-family: var(--mono); font-size: 13px; font-weight: 500; }
+.s-badge-label { font-size: 9px; text-transform: uppercase; letter-spacing: .4px; color: var(--sand); margin-top: 1px; }
+
+/* ─── FILTER PILLS ─── */
+.filter-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+.pill {
+  padding: 6px 13px;
+  border-radius: 40px;
+  border: 1px solid var(--border);
+  font-size: 12px; font-weight: 500;
+  background: var(--white);
+  color: var(--warm-gray);
+  cursor: pointer;
+  transition: all .15s;
+}
+.pill:hover { border-color: var(--charcoal); color: var(--ink); }
+.pill.active { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+
+/* ─── BUTTONS ─── */
+.btn-sm {
+  background: var(--ink);
+  color: var(--cream);
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 9px 16px;
+  font-weight: 600; font-size: 13px;
+  cursor: pointer;
+  transition: all .15s; letter-spacing: .2px;
+}
+.btn-sm:hover { background: var(--charcoal); box-shadow: var(--shadow-sm); }
+.btn-sm-outline {
+  background: transparent;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 9px 16px;
+  color: var(--charcoal); font-size: 13px; font-weight: 500;
+  cursor: pointer; transition: all .15s;
+}
+.btn-sm-outline:hover { border-color: var(--charcoal); }
+
+/* ─── GRADE PROGRESS ─── */
+.prog-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.prog-label { width: 85px; font-size: 11px; color: var(--warm-gray); flex-shrink: 0; font-weight: 500; }
+.prog-track { flex: 1; background: var(--cream2); border-radius: 4px; height: 6px; overflow: hidden; }
+.prog-fill { height: 100%; border-radius: 4px; transition: width .4s; }
+.prog-val { width: 32px; text-align: right; font-family: var(--mono); font-weight: 500; font-size: 12px; }
+.edit-btn-sm {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  color: var(--warm-gray);
+  cursor: pointer;
+  padding: 3px 8px; font-size: 11px;
+  transition: all .15s;
+}
+.edit-btn-sm:hover { border-color: var(--rust); color: var(--rust); }
+
+/* ─── TABLE ─── */
+table { width: 100%; border-collapse: collapse; font-size: 12px; }
+th { text-align: left; padding: 9px 8px; color: var(--warm-gray); border-bottom: 2px solid var(--border); white-space: nowrap; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; font-size: 10px; }
+td { padding: 9px 8px; border-bottom: 1px solid var(--cream2); }
+.grade-chip { font-family: var(--mono); font-weight: 500; cursor: pointer; padding: 3px 9px; border-radius: 20px; display: inline-block; font-size: 12px; transition: transform .1s; }
+.grade-chip:hover { transform: scale(1.05); }
+
+/* ─── ATT ROW ─── */
+.att-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 11px 14px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 7px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color .15s;
+}
+.att-row:hover { border-color: var(--sand); }
+.att-btn {
+  padding: 7px 14px;
+  border-radius: var(--radius-sm);
+  border: none;
+  cursor: pointer; font-weight: 600; font-size: 12px;
+  transition: all .15s;
+  min-width: 80px; text-align: center;
+}
+
+/* ─── WEEK GRID ─── */
+.week-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+.week-item { text-align: center; }
+.week-circle {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 600;
+  margin: 0 auto 3px;
+  border: 1.5px solid;
+}
+.week-lbl { font-size: 9px; color: var(--sand); font-family: var(--mono); }
+
+/* ─── PORTFOLIO ─── */
+.port-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 20px; }
+@media(min-width:600px){ .port-grid { grid-template-columns: repeat(3, 1fr); } }
+.port-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden; cursor: pointer;
+  transition: all .2s; position: relative;
+  box-shadow: var(--shadow-sm);
+}
+.port-card:hover { border-color: var(--rust); transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.port-img {
+  width: 100%; height: 120px;
+  background: var(--cream2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 40px; overflow: hidden;
+}
+.port-img img { width: 100%; height: 100%; object-fit: cover; }
+.port-body { padding: 10px 12px 12px; }
+.port-title { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ink); }
+.port-student { font-size: 11px; color: var(--rust); font-weight: 600; margin-top: 2px; }
+.port-meta { font-size: 10px; color: var(--warm-gray); margin-top: 2px; }
+.cat-badge { position: absolute; top: 8px; left: 8px; padding: 3px 9px; border-radius: 20px; font-size: 10px; font-weight: 700; backdrop-filter: blur(4px); }
+.vote-chip { position: absolute; top: 8px; right: 8px; background: rgba(28,22,14,.75); border-radius: 20px; padding: 3px 9px; font-size: 11px; font-weight: 700; color: var(--gold); backdrop-filter: blur(4px); font-family: var(--mono); }
+
+/* ─── CAT COLORS ─── */
+.cat-design { background: rgba(196,150,42,.18); color: #8B6A10; border: 1px solid rgba(196,150,42,.3); }
+.cat-print  { background: rgba(42,107,107,.18); color: #1A5252; border: 1px solid rgba(42,107,107,.3); }
+.cat-photo  { background: rgba(59,122,87,.18);  color: #2A5A3A; border: 1px solid rgba(59,122,87,.3); }
+.cat-other  { background: rgba(140,128,112,.18); color: #5A4E40; border: 1px solid rgba(140,128,112,.3); }
+
+/* ─── WORK DETAIL ─── */
+.overlay { position: fixed; inset: 0; background: rgba(26,21,16,.85); z-index: 300; display: flex; align-items: center; justify-content: center; padding: 16px; overflow-y: auto; backdrop-filter: blur(6px); }
+.work-detail {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  width: 100%; max-width: 520px;
+  overflow: hidden; max-height: 92vh; overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+}
+.work-detail-img { width: 100%; max-height: 280px; object-fit: contain; background: var(--cream2); display: block; }
+.work-detail-placeholder { width: 100%; height: 180px; background: var(--cream2); display: flex; align-items: center; justify-content: center; font-size: 64px; }
+.work-detail-body { padding: 24px; }
+
+/* ─── PROFILE ─── */
+.back-btn { background: transparent; border: none; color: var(--rust); cursor: pointer; font-size: 13px; font-weight: 600; margin-bottom: 16px; display: flex; align-items: center; gap: 6px; padding: 4px 0; transition: gap .15s; }
+.back-btn:hover { gap: 10px; }
+.profile-hero { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+.profile-av {
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  background: var(--cream2);
+  border: 2.5px solid var(--border);
+  overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 40px; flex-shrink: 0;
+  cursor: pointer; position: relative;
+  transition: border-color .15s;
+  box-shadow: var(--shadow-sm);
+}
+.profile-av:hover { border-color: var(--rust); }
+.profile-av img { width: 100%; height: 100%; object-fit: cover; }
+.profile-av-ov { position: absolute; inset: 0; background: rgba(26,21,16,.55); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; opacity: 0; transition: opacity .2s; }
+.profile-av:hover .profile-av-ov { opacity: 1; }
+.profile-name { font-family: var(--serif); font-size: 22px; color: var(--ink); }
+.profile-class { font-size: 13px; color: var(--rust); font-weight: 500; margin-top: 2px; }
+.info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.info-item { background: var(--cream); padding: 10px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border); }
+.info-item-label { font-size: 9px; color: var(--sand); text-transform: uppercase; font-weight: 700; letter-spacing: .5px; }
+.info-item-val { font-size: 13px; font-weight: 600; margin-top: 3px; color: var(--ink); word-break: break-all; }
+
+.stats3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+.stat3 { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; text-align: center; box-shadow: var(--shadow-sm); }
+.stat3-val { font-family: var(--serif); font-size: 26px; }
+.stat3-label { font-size: 10px; color: var(--warm-gray); font-weight: 600; text-transform: uppercase; letter-spacing: .4px; margin-top: 4px; }
+
+/* ─── LEADERBOARD ─── */
+.lb-podium { display: flex; align-items: flex-end; justify-content: center; }
+.podium-slot { display: flex; flex-direction: column; align-items: center; flex: 1; max-width: 120px; }
+.podium-av { border-radius: 50%; overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 28px; background: var(--cream2); border: 3px solid; flex-shrink: 0; margin-bottom: 8px; }
+.podium-av img { width: 100%; height: 100%; object-fit: cover; }
+.podium-slot.r1 .podium-av { width: 68px; height: 68px; border-color: var(--gold); box-shadow: 0 0 24px rgba(196,150,42,.4); }
+.podium-slot.r2 .podium-av { width: 56px; height: 56px; border-color: var(--sand); }
+.podium-slot.r3 .podium-av { width: 50px; height: 50px; border-color: var(--rust); }
+.podium-name { font-size: 11px; font-weight: 600; text-align: center; max-width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink); margin-bottom: 4px; }
+.podium-score { font-family: var(--mono); font-weight: 600; font-size: 12px; margin-bottom: 6px; }
+.podium-slot.r1 .podium-score { color: var(--gold); font-size: 14px; }
+.podium-slot.r2 .podium-score { color: var(--warm-gray); }
+.podium-slot.r3 .podium-score { color: var(--rust); }
+.podium-block { width: 100%; border-radius: 8px 8px 0 0; display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 16px; color: rgba(255,255,255,.3); }
+.podium-slot.r1 .podium-block { height: 52px; background: var(--gold); }
+.podium-slot.r2 .podium-block { height: 38px; background: var(--sand); }
+.podium-slot.r3 .podium-block { height: 28px; background: var(--rust); }
+.lb-list { border: 1px solid var(--border); border-top: none; border-radius: 0 0 var(--radius) var(--radius); background: var(--white); }
+.lb-row { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-top: 1px solid var(--cream2); transition: background .1s; }
+.lb-row:hover { background: var(--cream); }
+.lb-rank { font-family: var(--mono); font-size: 11px; color: var(--sand); width: 20px; flex-shrink: 0; text-align: center; }
+.lb-av { width: 32px; height: 32px; border-radius: 50%; overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 18px; background: var(--cream2); flex-shrink: 0; border: 1.5px solid var(--border); }
+.lb-av img { width: 100%; height: 100%; object-fit: cover; }
+.lb-name { flex: 1; font-size: 13px; font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink); }
+.lb-score { font-family: var(--mono); font-size: 13px; font-weight: 600; color: var(--gold); }
+
+/* ─── VOTING STARS ─── */
+.star-row { display: flex; gap: 3px; justify-content: center; margin: 10px 0; flex-wrap: wrap; }
+.star-btn { font-size: 22px; background: none; border: none; cursor: pointer; transition: transform .1s; line-height: 1; filter: grayscale(1) brightness(0.5); padding: 2px; }
+.star-btn.filled { filter: none; }
+.star-btn:hover { transform: scale(1.25); filter: none; }
+.vote-result-box { text-align: center; padding: 10px; background: var(--cream); border-radius: var(--radius-sm); margin-bottom: 10px; border: 1px solid var(--border); }
+.vote-avg-num { font-family: var(--serif); font-size: 28px; color: var(--gold); }
+.vote-count-text { font-size: 11px; color: var(--warm-gray); margin-top: 1px; }
+.vote-ok { font-size: 13px; color: var(--green); font-weight: 600; text-align: center; padding: 8px; background: var(--green-pale); border-radius: var(--radius-sm); margin-bottom: 10px; }
+.vote-section-box { background: var(--cream); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; margin-bottom: 12px; }
+.vote-section-title { font-size: 12px; font-weight: 600; color: var(--warm-gray); margin-bottom: 6px; text-align: center; text-transform: uppercase; letter-spacing: .5px; }
+
+/* ─── MODAL ─── */
+.modal-bg { position: fixed; inset: 0; background: rgba(26,21,16,.7); z-index: 200; display: flex; align-items: flex-end; justify-content: center; backdrop-filter: blur(4px); }
+@media(min-width:540px){ .modal-bg { align-items: center; padding: 20px; } }
+.modal-box {
+  background: var(--white);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  padding: 22px 20px 36px;
+  width: 100%; max-width: 460px;
+  border: 1px solid var(--border);
+  border-bottom: none;
+  max-height: 92vh; overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+}
+@media(min-width:540px){ .modal-box { border-radius: var(--radius-lg); border-bottom: 1px solid var(--border); padding: 28px; } }
+.modal-handle { width: 36px; height: 4px; background: var(--cream3); border-radius: 2px; margin: 0 auto 20px; }
+@media(min-width:540px){ .modal-handle { display: none; } }
+.modal-title { font-family: var(--serif); font-size: 20px; color: var(--ink); margin-bottom: 20px; }
+.modal-btns { display: flex; gap: 10px; margin-top: 12px; }
+
+/* ─── PHOTO UPLOAD ─── */
+.photo-upload-area {
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 18px; text-align: center;
+  cursor: pointer; margin-bottom: 14px;
+  transition: all .15s; background: var(--cream);
+}
+.photo-upload-area:hover { border-color: var(--rust); background: var(--rust-pale); }
+.photo-preview { width: 70px; height: 70px; border-radius: 50%; object-fit: cover; border: 2.5px solid var(--rust); margin: 0 auto 8px; display: block; }
+.photo-preview-rect { width: 140px; height: 90px; border-radius: 8px; object-fit: cover; border: 2px solid var(--rust); margin: 0 auto 8px; display: block; }
+
+/* ─── TOAST ─── */
+.toast {
+  position: fixed; bottom: 24px; left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  background: var(--ink);
+  color: var(--cream);
+  border-radius: 40px;
+  padding: 10px 22px;
+  font-size: 13px; font-weight: 500;
+  z-index: 999; opacity: 0;
+  transition: opacity .25s, transform .25s;
+  pointer-events: none; white-space: nowrap;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid rgba(255,255,255,.08);
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ─── EMPTY ─── */
+.empty { text-align: center; padding: 56px 20px; color: var(--warm-gray); }
+.empty-icon { font-size: 48px; margin-bottom: 12px; opacity: .5; }
+.empty-text { font-size: 14px; margin-bottom: 16px; }
+
+/* ─── DIVIDER ─── */
+.section-divider { display: flex; align-items: center; gap: 12px; margin: 20px 0 16px; }
+.section-divider-line { flex: 1; height: 1px; background: var(--border); }
+.section-divider-text { font-size: 11px; color: var(--sand); text-transform: uppercase; letter-spacing: .8px; font-weight: 600; white-space: nowrap; }
+
+/* ─── MINI PORTFOLIO ─── */
+.mini-port-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.mini-port-card {
+  background: var(--cream2);
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  overflow: hidden; cursor: pointer;
+  aspect-ratio: 1;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; position: relative;
+  transition: all .15s;
+}
+.mini-port-card:hover { border-color: var(--rust); transform: scale(1.02); }
+.mini-port-card img { width: 100%; height: 100%; object-fit: cover; }
+.mini-vote-chip { position: absolute; bottom: 3px; right: 3px; background: rgba(26,21,16,.8); border-radius: 6px; padding: 2px 5px; font-size: 9px; font-weight: 700; color: var(--gold); font-family: var(--mono); }
+
+/* ─── UTILS ─── */
+.text-rust { color: var(--rust); }
+.text-gold { color: var(--gold); }
+.text-green { color: var(--green); }
+.text-teal { color: var(--teal); }
+.text-muted { color: var(--warm-gray); }
+.font-mono { font-family: var(--mono); }
+.font-serif { font-family: var(--serif); }
+
+input[type=date] { color-scheme: light; }
+#logoUploadInput, #studentPhotoInput, #newStudentPhotoInput, #workPhotoInput { display: none; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+<input type="file" id="logoUploadInput" accept="image/*" onchange="handleLogoUpload(event)">
+<input type="file" id="studentPhotoInput" accept="image/*" onchange="handleStudentPhotoUpload(event)">
+<input type="file" id="newStudentPhotoInput" accept="image/*" onchange="handleNewStudentPhoto(event)">
+<input type="file" id="workPhotoInput" accept="image/*" onchange="handleWorkPhoto(event)">
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-app.js";
+import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCW2RoK9s4oN2ymI_RphlnMXv5gkxTCNjg",
+  authDomain: "odgerel-54919.firebaseapp.com",
+  projectId: "odgerel-54919",
+  storageBucket: "odgerel-54919.firebasestorage.app",
+  messagingSenderId: "115358894021",
+  appId: "1:115358894021:web:604587feea4356d400adac"
+};
+const firebaseApp = initializeApp(firebaseConfig);
+const db = getFirestore(firebaseApp);
+const APP_DOC = doc(db, "schoolApp", "mainData");
+
+// ══ CONSTANTS ══
+const today = new Date().toISOString().split("T")[0];
+const SUBJECTS = ["Математик","Монгол хэл","Англи хэл","Физик","Хими","Биологи","Түүх","Газарзүй"];
+const GRADE_CLASSES = [
+  "Хэвлэл график дизайнч бүтээгдхүүн 3Б",
+  "Хэвлэл график дизайнч бүтээгдхүүн 3А",
+  "Хэвлэл график дизайнч бүтээгдхүүн 1А",
+  "Хэвлэл график дизайнч бүтээгдхүүн 2А"
+];
+const CATS = [
+  {id:"design",label:"Постер",   icon:"🎨",cls:"cat-design"},
+  {id:"print", label:"Хэвлэл",  icon:"🖨️",cls:"cat-print"},
+  {id:"photo", label:"Зураг",   icon:"📷",cls:"cat-photo"},
+  {id:"other", label:"Бусад",   icon:"📦",cls:"cat-other"},
+];
+const getCat = id => CATS.find(c=>c.id===id)||CATS[3];
+
+function genDates(){const d=[];for(let i=6;i>=0;i--){const x=new Date();x.setDate(x.getDate()-i);d.push(x.toISOString().split("T")[0]);}return d;}
+const RECENT = genDates();
+
+function defStudents(){return[
+  {id:101,name:"Ганболд Одгэрэл",   grade:GRADE_CLASSES[0],birthdate:"2006-03-15",phone:"99112233",email:"odgerel@gmail.com",photo:"🧑‍🎓",photoUrl:"",password:"1234"},
+  {id:102,name:"Батхүү Дулам",       grade:GRADE_CLASSES[0],birthdate:"2006-07-22",phone:"88223344",email:"dulam@gmail.com",  photo:"👩‍🎓",photoUrl:"",password:"1234"},
+  {id:103,name:"Батбаатар Мишээлбаяр",grade:GRADE_CLASSES[0],birthdate:"2007-11-05",phone:"77334455",email:"misheel@gmail.com",photo:"🧑‍🎓",photoUrl:"",password:"1234"},
+  {id:104,name:"Батцэцэг Өрнөх",     grade:GRADE_CLASSES[0],birthdate:"2007-01-18",phone:"99445566",email:"ornoh@gmail.com",  photo:"👩‍🎓",photoUrl:"",password:"1234"},
+];}
+function defAtt(sts){const a={};sts.forEach(s=>{a[s.id]={};RECENT.forEach(d=>{a[s.id][d]=Math.random()>.15?"present":(Math.random()>.5?"absent":"late");});});return a;}
+function defGrades(sts){const g={};sts.forEach(s=>{g[s.id]={};SUBJECTS.forEach(sub=>{g[s.id][sub]=Math.floor(Math.random()*40+60);});});return g;}
+
+// ══ FIREBASE ══
+async function loadData(){
+  try{const snap=await getDoc(APP_DOC);if(snap.exists())return snap.data();}catch(e){console.error(e);}return null;
+}
+function saveData(){
+  setDoc(APP_DOC,{students:S.students,attendance:S.att,grades:S.grades,logoUrl:S.logoUrl,works:S.works,votes:S.votes,updatedAt:new Date().toISOString()})
+  .then(()=>toast("☁️ Хадгалагдлаа")).catch(e=>{console.error(e);toast("❌ Алдаа гарлаа");});
+}
+let _toastTmr;
+function toast(msg){const t=document.getElementById("toast");if(!t)return;t.textContent=msg;t.classList.add("show");clearTimeout(_toastTmr);_toastTmr=setTimeout(()=>t.classList.remove("show"),1800);}
+
+// ══ STATE ══
+const _def = defStudents();
+let S = {
+  authMode:"login", authRole:"student", authErr:"",
+  loginName:"", loginPass:"",
+  regName:"", regGrade:GRADE_CLASSES[0], regPass:"", regPass2:"",
+  currentUser:null,
+  tab:"dashboard",
+  filterGrade:"Бүгд",
+  attDate:today,
+  selectedStudent:null,
+  showAddStudent:false,
+  showAddWork:false,
+  showEditPw:false,
+  editGrade:null, gradeInput:"",
+  viewWork:null,
+  wFilterStudent:"Бүгд", wFilterCat:"Бүгд",
+  newStudent:{name:"",grade:GRADE_CLASSES[0],birthdate:"",phone:"",email:"",photoUrl:"",password:"1234"},
+  newWork:{title:"",studentId:"",category:"design",description:"",date:today,imageUrl:""},
+  editPw:{old:"",pw1:"",pw2:""},
+  students:_def, att:defAtt(_def), grades:defGrades(_def),
+  logoUrl:"", works:[], votes:{},
+};
+window.S = S;
+
+function normState(){S.students.forEach(s=>{if(!s.photoUrl)s.photoUrl="";if(!s.password)s.password="1234";if(!S.att[s.id]){S.att[s.id]={};RECENT.forEach(d=>S.att[s.id][d]="present");}if(!S.grades[s.id]){S.grades[s.id]={};SUBJECTS.forEach(sub=>S.grades[s.id][sub]=70);}});}
+
+async function initApp(){
+  const saved=await loadData();
+  if(saved){
+    S.students=(saved.students||_def).map(s=>({password:"1234",photoUrl:"",...s}));
+    S.att=saved.attendance||defAtt(S.students);
+    S.grades=saved.grades||defGrades(S.students);
+    S.logoUrl=saved.logoUrl||"";
+    S.works=saved.works||[];
+    S.votes=saved.votes||{};
+  }
+  normState();window.S=S;render();
+}
+
+// ══ HELPERS ══
+const gradeColor = g => g>=90?"#3B7A57":g>=75?"#2A6B6B":g>=60?"#C4962A":"#A33020";
+const attColor = s => s==="present"?"#3B7A57":s==="absent"?"#A33020":"#C4962A";
+const attLabel = s => s==="present"?"Ирсэн":s==="absent"?"Тасалсан":"Хоцорсон";
+const attBg    = s => s==="present"?"#D6EDDF":s==="absent"?"#F5DDD8":"#F5EDD4";
+function esc(str){if(!str)return"";return String(str).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function getAttStats(sid){const a=S.att[sid]||{};const d=Object.keys(a);const p=d.filter(x=>a[x]==="present").length;return{present:p,total:d.length,pct:d.length?Math.round(p/d.length*100):0};}
+function getAvgGrade(sid){const v=Object.values(S.grades[sid]||{});return v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):0;}
+function getGradeClasses(){const e=[...new Set(S.students.map(s=>s.grade))];const o=GRADE_CLASSES.filter(c=>e.includes(c));e.forEach(c=>{if(!o.includes(c))o.push(c);});return o;}
+function filtered(){return S.filterGrade==="Бүгд"?S.students:S.students.filter(s=>s.grade===S.filterGrade);}
+function getWorkVotes(wid){const v=S.votes[wid]||{};const sc=Object.values(v).filter(x=>x>0);return{count:sc.length,avg:sc.length?+(sc.reduce((a,b)=>a+b,0)/sc.length).toFixed(1):0,total:sc.reduce((a,b)=>a+b,0)};}
+function getStudentScore(sid){return S.works.filter(w=>w.studentId==sid).reduce((acc,w)=>acc+getWorkVotes(w.id).total,0);}
+function getLeaderboard(){return[...S.students].map(s=>({...s,score:getStudentScore(s.id)})).sort((a,b)=>b.score-a.score);}
+function getStudentWorks(sid){return S.works.filter(w=>w.studentId==sid).sort((a,b)=>b.date.localeCompare(a.date));}
+function getMyVote(wid){const uid=S.currentUser?.id;if(!uid)return 0;return(S.votes[wid]||{})[uid]||0;}
+function filteredWorks(){
+  let w=[...S.works];
+  if(S.wFilterStudent!=="Бүгд")w=w.filter(x=>x.studentId==S.wFilterStudent);
+  if(S.wFilterCat!=="Бүгд")w=w.filter(x=>x.category===S.wFilterCat);
+  return w.sort((a,b)=>{const va=getWorkVotes(a.id),vb=getWorkVotes(b.id);return vb.avg-va.avg||b.date.localeCompare(a.date);});
+}
+const isAdmin = () => S.currentUser?.type==="admin";
+const myStudentId = () => S.currentUser?.type==="student"?S.currentUser.id:null;
+
+// ══ UPLOADS ══
+window.handleLogoUpload=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{S.logoUrl=ev.target.result;saveData();render();toast("🖼️ Лого шинэчлэгдлээ");};r.readAsDataURL(f);};
+let _pendingPhotoId=null;
+window.handleStudentPhotoUpload=e=>{const f=e.target.files[0];if(!f||!_pendingPhotoId)return;const r=new FileReader();r.onload=ev=>{const i=S.students.findIndex(s=>s.id===_pendingPhotoId);if(i>=0){S.students[i].photoUrl=ev.target.result;if(S.selectedStudent?.id===_pendingPhotoId)S.selectedStudent=S.students[i];saveData();render();toast("📸 Зураг шинэчлэгдлээ");}e.target.value="";};r.readAsDataURL(f);};
+window.openStudentPhotoUpload=sid=>{_pendingPhotoId=sid;document.getElementById("studentPhotoInput").click();};
+window.handleNewStudentPhoto=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{S.newStudent.photoUrl=ev.target.result;render();};r.readAsDataURL(f);};
+window.handleWorkPhoto=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{S.newWork.imageUrl=ev.target.result;render();};r.readAsDataURL(f);e.target.value="";};
+
+// ══ ACTIONS ══
+function setState(p){Object.assign(S,p);window.S=S;render();}
+function setTab(t){setState({tab:t,filterGrade:"Бүгд"});}
+
+function doLogin(){
+  S.authErr="";
+  if(S.authRole==="admin"){if(S.loginPass==="admin123"){S.currentUser={type:"admin"};S.tab="dashboard";render();return;}S.authErr="Нууц үг буруу байна";render();return;}
+  const s=S.students.find(x=>x.name.trim()===S.loginName.trim()&&x.password===S.loginPass);
+  if(!s){S.authErr="Нэр эсвэл нууц үг буруу байна";render();return;}
+  S.currentUser={type:"student",id:s.id};S.tab="dashboard";render();
+}
+async function doRegister(){
+  S.authErr="";
+  if(!S.regName.trim()){S.authErr="Нэрийг оруулна уу";render();return;}
+  if(!S.regPass){S.authErr="Нууц үг оруулна уу";render();return;}
+  if(S.regPass!==S.regPass2){S.authErr="Нууц үг таарахгүй байна";render();return;}
+  if(S.students.find(s=>s.name.trim()===S.regName.trim())){S.authErr="Тийм нэртэй сурагч аль хэдийн бүртгэлтэй";render();return;}
+  const ns={id:Date.now(),name:S.regName.trim(),grade:S.regGrade,birthdate:"",phone:"",email:"",photo:"🧑‍🎓",photoUrl:"",password:S.regPass};
+  S.students.push(ns);S.att[ns.id]={};RECENT.forEach(d=>S.att[ns.id][d]="present");S.grades[ns.id]={};SUBJECTS.forEach(sub=>S.grades[ns.id][sub]=70);
+  await saveData();S.currentUser={type:"student",id:ns.id};S.tab="dashboard";toast("✅ Бүртгэл үүслээ!");render();
+}
+function doLogout(){Object.assign(S,{currentUser:null,loginName:"",loginPass:"",authErr:"",authMode:"login"});render();}
+async function changePassword(){
+  S.authErr="";const sid=myStudentId();if(!sid)return;
+  const idx=S.students.findIndex(s=>s.id===sid);if(idx<0)return;
+  if(S.editPw.old!==S.students[idx].password){S.authErr="Хуучин нууц үг буруу";render();return;}
+  if(!S.editPw.pw1){S.authErr="Шинэ нууц үг оруулна уу";render();return;}
+  if(S.editPw.pw1!==S.editPw.pw2){S.authErr="Нууц үг таарахгүй байна";render();return;}
+  S.students[idx].password=S.editPw.pw1;await saveData();setState({showEditPw:false,editPw:{old:"",pw1:"",pw2:""},authErr:""});toast("🔒 Нууц үг солигдлоо");
+}
+async function toggleAtt(sid){if(!isAdmin())return;const curr=S.att[sid]?.[S.attDate]||"absent";const next=curr==="present"?"absent":curr==="absent"?"late":"present";S.att={...S.att,[sid]:{...S.att[sid],[S.attDate]:next}};await saveData();render();}
+async function addStudent(){
+  if(!isAdmin())return;const ns=S.newStudent;if(!ns.name.trim()){alert("Нэр оруулна уу!");return;}
+  const s={...ns,name:ns.name.trim(),id:Date.now(),photo:"🧑‍🎓"};
+  S.students.push(s);S.att[s.id]={};RECENT.forEach(d=>S.att[s.id][d]="present");S.grades[s.id]={};SUBJECTS.forEach(sub=>S.grades[s.id][sub]=70);
+  await saveData();setState({showAddStudent:false,newStudent:{name:"",grade:GRADE_CLASSES[0],birthdate:"",phone:"",email:"",photoUrl:"",password:"1234"}});toast("✅ Сурагч нэмэгдлээ");
+}
+async function saveGrade(){if(!isAdmin())return;const{studentId,subject}=S.editGrade;S.grades[studentId][subject]=Math.min(100,Math.max(0,parseInt(S.gradeInput)||0));await saveData();setState({editGrade:null});}
+async function deleteStudent(sid){if(!isAdmin())return;if(!confirm("Сурагчийг устгах уу?"))return;S.students=S.students.filter(s=>s.id!==sid);S.works=S.works.filter(w=>w.studentId!==sid);delete S.att[sid];delete S.grades[sid];await saveData();setState({selectedStudent:null,tab:"students"});}
+async function addWork(){
+  const nw=S.newWork;if(!nw.title.trim()){alert("Бүтээлийн нэр оруулна уу!");return;}
+  const sid=myStudentId();const studentId=sid||nw.studentId;if(!studentId){alert("Сурагч сонгоно уу!");return;}
+  const work={...nw,studentId,title:nw.title.trim(),id:Date.now()};S.works.push(work);
+  await saveData();setState({showAddWork:false,newWork:{title:"",studentId:"",category:"design",description:"",date:today,imageUrl:""}});toast("🎨 Бүтээл нэмэгдлээ");
+}
+async function deleteWork(wid){
+  const work=S.works.find(w=>w.id===wid);const sid=myStudentId();const canDel=isAdmin()||(sid!=null&&work&&work.studentId==sid);
+  if(!canDel)return;if(!confirm("Бүтээлийг устгах уу?"))return;
+  S.works=S.works.filter(w=>w.id!==wid);delete S.votes[wid];await saveData();setState({viewWork:null});
+}
+async function submitVote(wid,score){
+  const uid=myStudentId();if(!uid){alert("Оноо өгөхийн тулд нэвтэрнэ үү!");return;}
+  const work=S.works.find(w=>w.id===wid);if(work&&work.studentId==uid){alert("Өөрийн бүтээлд оноо өгөх боломжгүй!");return;}
+  if(!S.votes[wid])S.votes[wid]={};S.votes[wid][uid]=score;await saveData();render();toast("⭐ Оноо өглөө!");
+}
+
+// ══ LOGO BASE64 (compact) ══
+const LOGO_B64 = "270036117_1614408595558124_5563872687824428364_n.png";
+// ══ RENDER LOGIN ══
+function renderLogin(){
+  const isLogin=S.authMode==="login";
+  return`<div class="login-wrap">
+  <div class="login-side">
+    <div class="login-side-pattern"></div>
+    <div class="login-side-grid"></div>
+    <div class="login-side-quote">Мэдлэг бол чиний ирээдүй</div>
+    <div class="login-side-sub">Политехник коллеж · Бүтээлч дизайнерууд</div>
+  </div>
+  <div class="login-main">
+    <div class="login-badge"><img src="${S.logoUrl||LOGO_B64}" alt="Лого"></div>
+    <div class="login-heading">Политехник Коллеж</div>
+    <div class="login-subtext">Сурагчдын удирдлагын систем</div>
+    <div class="login-card">
+      <div class="tab-strip">
+        <button class="tab-btn ${isLogin?"active":""}" onclick="setState({authMode:'login',authErr:''})">Нэвтрэх</button>
+        <button class="tab-btn ${!isLogin?"active":""}" onclick="setState({authMode:'register',authErr:'',authRole:'student'})">Бүртгүүлэх</button>
+      </div>
+      ${isLogin?`
+        <div class="role-grid">
+          <button class="role-btn ${S.authRole==="student"?"active":""}" onclick="setState({authRole:'student',authErr:''})">
+            <span class="role-icon">🎓</span>Сурагч
+          </button>
+          <button class="role-btn ${S.authRole==="admin"?"active":""}" onclick="setState({authRole:'admin',authErr:''})">
+            <span class="role-icon">👨‍🏫</span>Багш
+          </button>
+        </div>
+        ${S.authRole==="student"?`<label class="fl">Овог нэр</label>
+        <input class="fi" type="text" placeholder="Батхүү Дулам" value="${esc(S.loginName)}" oninput="S.loginName=this.value" autocomplete="name">`:""}
+        <label class="fl">${S.authRole==="admin"?"Админ нууц үг":"Нууц үг"}</label>
+        <input class="fi" type="password" placeholder="••••••" value="${esc(S.loginPass)}" oninput="S.loginPass=this.value" onkeydown="if(event.key==='Enter')doLogin()">
+        ${S.authErr?`<div class="err-box">⚠️ ${esc(S.authErr)}</div>`:""}
+        <button class="btn-primary" onclick="doLogin()">Нэвтрэх →</button>
+        <div class="login-hint">${S.authRole==="student"?"Анхны нууц үг: 1234":"Нэвтрэх нууц үг: admin123"}</div>
+      `:`
+        <label class="fl">Овог нэр *</label>
+        <input class="fi" type="text" placeholder="Бүтэн нэр" value="${esc(S.regName)}" oninput="S.regName=this.value">
+        <label class="fl">Анги *</label>
+        <select class="fi" onchange="S.regGrade=this.value">${GRADE_CLASSES.map(g=>`<option value="${g}" ${S.regGrade===g?"selected":""}>${g}</option>`).join("")}</select>
+        <label class="fl">Нууц үг *</label>
+        <input class="fi" type="password" placeholder="••••" value="${esc(S.regPass)}" oninput="S.regPass=this.value">
+        <label class="fl">Нууц үг давтах *</label>
+        <input class="fi" type="password" placeholder="••••" value="${esc(S.regPass2)}" oninput="S.regPass2=this.value" onkeydown="if(event.key==='Enter')doRegister()">
+        ${S.authErr?`<div class="err-box">⚠️ ${esc(S.authErr)}</div>`:""}
+        <button class="btn-primary" onclick="doRegister()">Бүртгүүлэх →</button>
+      `}
+    </div>
+  </div></div>`;
+}
+
+// ══ HEADER / NAV ══
+function renderHeader(){
+  const cu=S.currentUser;
+  const logoSrc=S.logoUrl||LOGO_B64;
+  const adminAttr=isAdmin()?`onclick="document.getElementById('logoUploadInput').click()" title="Лого өөрчлөх"`:"";
+  let userHtml="";
+  if(cu){
+    if(cu.type==="admin"){
+      userHtml=`<div class="header-user" onclick="doLogout()"><div class="h-avatar">👨‍🏫</div><div class="h-name">Багш</div></div>`;
+    } else {
+      const s=S.students.find(x=>x.id===cu.id);
+      userHtml=`<div class="header-user" onclick="openProfile(${cu.id})"><div class="h-avatar">${s?.photoUrl?`<img src="${esc(s.photoUrl)}">`:(s?.photo||"🎓")}</div><div class="h-name">${esc(s?.name.split(" ").slice(-1)[0]||"")}</div></div>`;
+    }
+  }
+  return`<header class="header">
+    <div class="header-logo-wrap" ${adminAttr}>
+      <div class="header-logo"><img src="${logoSrc}" alt="Лого"></div>
+    </div>
+    <div class="header-title-block">
+      <div class="header-title">Политехник Коллеж</div>
+      <div class="header-subtitle">${isAdmin()?"Удирдлагын систем":"Сурагчийн портал"}</div>
+    </div>
+    ${userHtml}
+  </header>`;
+}
+
+function renderNav(){
+  const adminTabs=[{id:"dashboard",icon:"◈",label:"Нүүр"},{id:"students",icon:"◎",label:"Сурагчид"},{id:"attendance",icon:"◷",label:"Ирц"},{id:"grades",icon:"◐",label:"Дүн"},{id:"works",icon:"◆",label:"Бүтээл"}];
+  const studentTabs=[{id:"dashboard",icon:"◈",label:"Нүүр"},{id:"myworks",icon:"◆",label:"Миний бүтээл"},{id:"works",icon:"◇",label:"Бүх бүтээл"},{id:"myprofile",icon:"◉",label:"Профайл"}];
+  const tabs=isAdmin()?adminTabs:studentTabs;
+  return`<nav class="nav">${tabs.map(t=>`<button class="nav-btn ${S.tab===t.id||(t.id==="students"&&S.tab==="profile")?"active":""}" onclick="setTab('${t.id}')"><span class="nb-icon">${t.icon}</span>${t.label}</button>`).join("")}</nav>`;
+}
+
+// ══ LEADERBOARD ══
+function renderLeaderboard(){
+  const lb=getLeaderboard();if(!lb.length)return`<div style="text-align:center;color:var(--warm-gray);padding:20px;font-size:13px">Одоогоор оноо байхгүй</div>`;
+  const top=lb.slice(0,3),rest=lb.slice(3);
+  const order=top.length>=3?[top[1],top[0],top[2]]:top.length===2?[null,top[0],top[1]]:[null,top[0]||null,null];
+  const ranks=[2,1,3];
+  function av(s,sz){if(!s)return`<div style="width:${sz}px;height:${sz}px"></div>`;return s.photoUrl?`<img src="${esc(s.photoUrl)}" style="width:${sz}px;height:${sz}px;object-fit:cover;">`:`<span style="font-size:${Math.round(sz*.5)}px">${s.photo}</span>`;}
+  const ph=order.map((s,i)=>{const rk=ranks[i];if(!s)return`<div class="podium-slot r${rk}"><div class="podium-block">${rk}</div></div>`;const f=rk===1;const sz=f?68:rk===2?56:50;
+  return`<div class="podium-slot r${rk}"><div style="font-size:${f?20:16}px;margin-bottom:5px">${f?"🏆":rk===2?"🥈":"🥉"}</div><div class="podium-av" style="width:${sz}px;height:${sz}px">${av(s,sz)}</div><div class="podium-name">${esc(s.name.split(" ").slice(-1)[0])}</div><div class="podium-score">★ ${s.score}</div><div class="podium-block">${rk}</div></div>`;}).join("");
+  const lh=rest.map((s,i)=>`<div class="lb-row"><div class="lb-rank">${i+4}</div><div class="lb-av">${s.photoUrl?`<img src="${esc(s.photoUrl)}">`:(s.photo)}</div><div class="lb-name">${esc(s.name)}</div><div class="lb-score">★ ${s.score}</div></div>`).join("");
+  return`<div><div class="lb-podium" style="border:1px solid var(--border);border-radius:var(--radius) var(--radius) 0 0;background:var(--cream);padding:16px 0 0;overflow:hidden">${ph}</div>${rest.length?`<div class="lb-list">${lh}</div>`:""}</div>`;
+}
+
+// ══ STARS ══
+function renderStars(wid,myScore){
+  const work=S.works.find(w=>w.id===wid);const sid=myStudentId();
+  if(!sid)return`<div style="text-align:center;font-size:12px;color:var(--warm-gray);padding:8px">Оноо өгөхийн тулд нэвтэрнэ үү</div>`;
+  if(work&&work.studentId==sid)return`<div style="text-align:center;font-size:12px;color:var(--warm-gray);padding:8px">Өөрийн бүтээлд оноо өгөх боломжгүй</div>`;
+  const stars=Array.from({length:10},(_,i)=>`<button class="star-btn ${i<myScore?"filled":""}" onclick="submitVote(${wid},${i+1})">⭐</button>`).join("");
+  return`<div class="vote-section-title">Оноо өгөх (1–10)</div><div class="star-row">${stars}</div>${myScore>0?`<div class="vote-ok">✓ Та ${myScore} оноо өглөө</div>`:`<div style="text-align:center;font-size:11px;color:var(--sand);margin-bottom:6px">Одон дарж оноо өгнө үү</div>`}`;
+}
+
+// ══ DASHBOARD ══
+function renderDashboard(){
+  const tp=S.students.filter(s=>S.att[s.id]?.[today]==="present").length;
+  const ta=S.students.filter(s=>S.att[s.id]?.[today]==="absent").length;
+  const rw=[...S.works].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,4);
+  return`
+  <div class="page-header">
+    <div><div class="page-title">Хянах самбар</div><div class="page-title-sub">${new Date().toLocaleDateString("mn-MN",{year:"numeric",month:"long",day:"numeric"})}</div></div>
+    ${isAdmin()?`<button class="btn-sm" onclick="setState({showAddStudent:true})">+ Сурагч</button>`:""}
+  </div>
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-card-accent" style="background:var(--teal)"></div><div class="stat-icon">👥</div><div class="stat-value">${S.students.length}</div><div class="stat-label">Нийт сурагч</div></div>
+    <div class="stat-card"><div class="stat-card-accent" style="background:var(--green)"></div><div class="stat-icon">✓</div><div class="stat-value">${tp}</div><div class="stat-label">Өнөөдөр ирсэн</div></div>
+    <div class="stat-card"><div class="stat-card-accent" style="background:var(--red)"></div><div class="stat-icon">✗</div><div class="stat-value">${ta}</div><div class="stat-label">Тасалсан</div></div>
+    <div class="stat-card"><div class="stat-card-accent" style="background:var(--gold)"></div><div class="stat-icon">🎨</div><div class="stat-value">${S.works.length}</div><div class="stat-label">Нийт бүтээл</div></div>
+  </div>
+  <div class="card">
+    <div class="card-title"><span>🏆</span>Оноогоор шилдэг сурагчид</div>
+    ${renderLeaderboard()}
+  </div>
+  ${rw.length?`<div class="card"><div class="card-title"><span>🎨</span>Сүүлийн бүтээлүүд</div><div class="port-grid">${rw.map(w=>{const s=S.students.find(x=>x.id==w.studentId),cat=getCat(w.category),vt=getWorkVotes(w.id);return`<div class="port-card" onclick="setState({viewWork:${w.id}})"><div class="port-img">${w.imageUrl?`<img src="${esc(w.imageUrl)}">`:(cat.icon)}</div><span class="cat-badge ${cat.cls}">${cat.icon} ${cat.label}</span>${vt.count?`<div class="vote-chip">★${vt.avg}</div>`:""}<div class="port-body"><div class="port-title">${esc(w.title)}</div><div class="port-student">${esc(s?.name||"—")}</div></div></div>`;}).join("")}</div></div>`:""}
+  <div class="card">
+    <div class="card-title"><span>🏫</span>Ангиар</div>
+    ${getGradeClasses().map(gc=>{const cls=S.students.filter(s=>s.grade===gc),cavg=cls.length?Math.round(cls.reduce((a,s)=>a+getAvgGrade(s.id),0)/cls.length):0,cp=cls.filter(s=>S.att[s.id]?.[today]==="present").length,cwc=S.works.filter(w=>cls.find(s=>s.id==w.studentId)).length;return`<div style="padding:12px 0;border-bottom:1px solid var(--cream2)"><div style="display:flex;align-items:center;gap:10px;margin-bottom:7px"><span style="background:var(--cream2);border:1px solid var(--border);border-radius:5px;padding:3px 8px;font-size:10px;font-weight:700;color:var(--charcoal)">${gc.slice(0,28)}…</span><span style="font-size:11px;color:var(--warm-gray)">${cls.length} сурагч · ирц ${cp} · бүтээл ${cwc}</span></div><div class="prog-track"><div class="prog-fill" style="width:${cavg}%;background:${gradeColor(cavg)}"></div></div><span style="font-family:var(--mono);font-size:11px;color:${gradeColor(cavg)};margin-top:3px;display:inline-block">${cavg}%</span></div>`;}).join("")}
+  </div>`;
+}
+
+// ══ STUDENTS ══
+function renderStudents(){
+  const cl=["Бүгд",...getGradeClasses()],list=filtered(),lb=getLeaderboard();
+  return`
+  <div class="page-header">
+    <div><div class="page-title">Сурагчид</div><div class="page-title-sub">${list.length} сурагч</div></div>
+    ${isAdmin()?`<button class="btn-sm" onclick="setState({showAddStudent:true})">+ Нэмэх</button>`:""}
+  </div>
+  <div class="filter-row">${cl.map(g=>`<button class="pill ${S.filterGrade===g?"active":""}" onclick="setState({filterGrade:'${g}'})">${g}</button>`).join("")}</div>
+  ${list.map(s=>{const avg=getAvgGrade(s.id),wc=getStudentWorks(s.id).length,rank=lb.findIndex(x=>x.id===s.id)+1,sc=getStudentScore(s.id);return`<div class="student-row" onclick="openProfile(${s.id})">
+    <div class="s-avatar">${s.photoUrl?`<img src="${esc(s.photoUrl)}">`:(s.photo)}</div>
+    <div style="flex:1;min-width:0"><div class="s-name">${esc(s.name)}</div><div class="s-meta">${esc(s.grade.slice(0,30))} · 🎨${wc} · ★${sc}</div></div>
+    <div style="text-align:center;margin-right:8px"><div class="s-badge" style="color:${gradeColor(avg)}">${avg}%</div><div class="s-badge-label">Дүн</div></div>
+    <div style="text-align:center;margin-right:6px"><div class="s-badge" style="color:var(--gold)">#${rank}</div><div class="s-badge-label">Зэрэг</div></div>
+    <div style="color:var(--sand)">›</div>
+  </div>`;}).join("")}`;
+}
+
+// ══ PROFILE ══
+function renderProfile(){
+  const s=S.students.find(x=>x.id===S.selectedStudent?.id);if(!s){setTab("students");return"";}
+  const avg=getAvgGrade(s.id),sWorks=getStudentWorks(s.id),sc=getStudentScore(s.id),rank=getLeaderboard().findIndex(x=>x.id===s.id)+1;
+  return`
+  <button class="back-btn" onclick="setTab('students')">← Буцах</button>
+  <div class="card">
+    <div class="profile-hero">
+      <div class="profile-av" onclick="${(isAdmin()||myStudentId()===s.id)?`openStudentPhotoUpload(${s.id})`:""}">
+        ${s.photoUrl?`<img src="${esc(s.photoUrl)}">`:`<span>${s.photo}</span>`}
+        <div class="profile-av-ov">📷</div>
+      </div>
+      <div style="flex:1;min-width:0">
+        <div class="profile-name">${esc(s.name)}</div>
+        <div class="profile-class">${esc(s.grade)}</div>
+        ${(isAdmin()||myStudentId()===s.id)?`<button onclick="openStudentPhotoUpload(${s.id})" style="margin-top:8px;background:var(--cream2);border:1px solid var(--border);border-radius:6px;color:var(--warm-gray);cursor:pointer;padding:5px 10px;font-size:11px">📷 Зураг өөрчлөх</button>`:""}
+      </div>
+      ${isAdmin()?`<button onclick="deleteStudent(${s.id})" style="background:var(--red-pale);border:1px solid rgba(163,48,32,.3);border-radius:8px;color:var(--red);cursor:pointer;padding:8px 10px;font-size:13px;flex-shrink:0">🗑</button>`:""}
+    </div>
+    <div class="info-grid">
+      ${[{l:"📱 Утас",v:s.phone||"—"},{l:"📧 Email",v:s.email||"—"},{l:"🎂 Төрсөн",v:s.birthdate||"—"},{l:"🏫 Анги",v:s.grade}].map(i=>`<div class="info-item"><div class="info-item-label">${i.l}</div><div class="info-item-val">${esc(String(i.v))}</div></div>`).join("")}
+    </div>
+  </div>
+  <div class="stats3">
+    <div class="stat3"><div class="stat3-val" style="color:${gradeColor(avg)}">${avg}%</div><div class="stat3-label">Дүн</div></div>
+    <div class="stat3"><div class="stat3-val" style="color:var(--teal)">${sWorks.length}</div><div class="stat3-label">Бүтээл</div></div>
+    <div class="stat3"><div class="stat3-val" style="color:var(--gold)">★${sc}</div><div class="stat3-label">#${rank} зэрэг</div></div>
+  </div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <div class="card-title" style="margin:0"><span>🎨</span>Бүтээлүүд</div>
+      ${(isAdmin()||myStudentId()===s.id)?`<button class="btn-sm" style="font-size:12px;padding:7px 12px" onclick="openAddWorkFor(${s.id})">+ Нэмэх</button>`:""}
+    </div>
+    ${sWorks.length===0?`<div class="empty"><div class="empty-icon">🎨</div><div class="empty-text">Бүтээл байхгүй байна</div></div>`:`<div class="mini-port-grid">${sWorks.map(w=>{const cat=getCat(w.category),vt=getWorkVotes(w.id);return`<div class="mini-port-card" onclick="setState({viewWork:${w.id}})">${w.imageUrl?`<img src="${esc(w.imageUrl)}">`:(cat.icon)}${vt.count?`<div class="mini-vote-chip">★${vt.avg}</div>`:""}</div>`;}).join("")}</div>`}
+  </div>
+  <div class="card">
+    <div class="card-title"><span>📚</span>Хичээлийн дүн</div>
+    ${SUBJECTS.map(sub=>{const g=S.grades[s.id]?.[sub]||0;return`<div class="prog-row"><div class="prog-label">${sub}</div><div class="prog-track"><div class="prog-fill" style="width:${g}%;background:${gradeColor(g)}"></div></div><div class="prog-val" style="color:${gradeColor(g)}">${g}</div><button class="edit-btn-sm" onclick="${isAdmin()?`openEditGrade(${s.id},'${sub}',${g})`:"return false;"}">✎</button></div>`;}).join("")}
+  </div>
+  <div class="card">
+    <div class="card-title"><span>📅</span>7 хоногийн ирц</div>
+    <div class="week-grid">${RECENT.map(d=>{const st=S.att[s.id]?.[d]||"absent";return`<div class="week-item"><div class="week-circle" style="background:${attBg(st)};border-color:${attColor(st)};color:${attColor(st)}">${st==="present"?"✓":st==="late"?"~":"✗"}</div><div class="week-lbl">${d.slice(5)}</div></div>`;}).join("")}
+    </div>
+  </div>`;
+}
+
+// ══ ATTENDANCE ══
+function renderAttendance(){
+  const cl=["Бүгд",...getGradeClasses()],list=filtered();
+  const cp=S.students.filter(s=>S.att[s.id]?.[S.attDate]==="present").length;
+  const ca=S.students.filter(s=>S.att[s.id]?.[S.attDate]==="absent").length;
+  const cl2=S.students.filter(s=>S.att[s.id]?.[S.attDate]==="late").length;
+  return`
+  <div class="page-header"><div><div class="page-title">Ирц бүртгэл</div></div></div>
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap">
+    <input type="date" class="fi" style="width:auto;margin:0;font-size:14px;padding:9px 12px" value="${S.attDate}" onchange="setState({attDate:this.value})">
+    <span style="font-size:13px;font-weight:600;color:var(--green)">✓ ${cp}</span>
+    <span style="font-size:13px;font-weight:600;color:var(--red)">✗ ${ca}</span>
+    <span style="font-size:13px;font-weight:600;color:var(--gold)">~ ${cl2}</span>
+  </div>
+  <div class="filter-row">${cl.map(g=>`<button class="pill ${S.filterGrade===g?"active":""}" onclick="setState({filterGrade:'${g}'})">${g}</button>`).join("")}</div>
+  ${list.map(s=>{const st=S.att[s.id]?.[S.attDate]||"absent",col=attColor(st),bg=attBg(st);return`<div class="att-row"><div class="s-avatar" style="width:38px;height:38px;font-size:20px">${s.photoUrl?`<img src="${esc(s.photoUrl)}">`:(s.photo)}</div><div style="flex:1;min-width:0"><div style="font-weight:600;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(s.name)}</div><div style="font-size:11px;color:var(--warm-gray)">${esc(s.grade.slice(0,30))}</div></div><button class="att-btn" style="background:${bg};color:${col}" onclick="${isAdmin()?`toggleAtt(${s.id})`:"return false;"}">${attLabel(st)}</button></div>`;}).join("")}`;
+}
+
+// ══ GRADES ══
+function renderGrades(){
+  const cl=["Бүгд",...getGradeClasses()],list=filtered(),vs=SUBJECTS.slice(0,5);
+  return`
+  <div class="page-header"><div><div class="page-title">Дүн</div><div class="page-title-sub">${isAdmin()?"Дүн дээр дарж засах":"Зөвхөн харах горим"}</div></div></div>
+  <div class="filter-row">${cl.map(g=>`<button class="pill ${S.filterGrade===g?"active":""}" onclick="setState({filterGrade:'${g}'})">${g}</button>`).join("")}</div>
+  <div style="overflow-x:auto"><table style="min-width:380px"><thead><tr><th style="min-width:110px">Сурагч</th>${vs.map(s=>`<th style="text-align:center;min-width:46px">${s.slice(0,4)}</th>`).join("")}<th style="text-align:center;min-width:50px">Дундаж</th></tr></thead>
+  <tbody>${list.map(s=>{const avg=getAvgGrade(s.id);return`<tr><td><div style="display:flex;align-items:center;gap:6px"><div class="s-avatar" style="width:26px;height:26px;font-size:16px;flex-shrink:0">${s.photoUrl?`<img src="${esc(s.photoUrl)}">`:(s.photo)}</div><div style="font-size:12px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:80px">${esc(s.name)}</div></div></td>${vs.map(sub=>{const g=S.grades[s.id]?.[sub]||0;return`<td style="text-align:center"><span class="grade-chip" style="color:${gradeColor(g)};background:${gradeColor(g)}18" onclick="${isAdmin()?`openEditGrade(${s.id},'${sub}',${g})`:"return false;"}">${g}</span></td>`;}).join("")}<td style="text-align:center;font-family:var(--mono);font-weight:600;color:${gradeColor(avg)}">${avg}</td></tr>`;}).join("")}</tbody></table></div>`;
+}
+
+// ══ WORKS ══
+function renderWorks(myOnly=false){
+  const sid=myStudentId();
+  const allWorks=myOnly&&sid?getStudentWorks(sid):filteredWorks();
+  const canAdd=isAdmin()||(sid!=null);
+  return`
+  <div class="page-header">
+    <div><div class="page-title">${myOnly?"Миний бүтээл":"Бүх бүтээл"}</div><div class="page-title-sub">${allWorks.length} бүтээл</div></div>
+    ${canAdd?`<button class="btn-sm" onclick="openAddWork()">+ Нэмэх</button>`:""}
+  </div>
+  ${!myOnly?`
+  <div class="filter-row"><button class="pill ${S.wFilterCat==="Бүгд"?"active":""}" onclick="setState({wFilterCat:'Бүгд'})">Бүгд</button>${CATS.map(c=>`<button class="pill ${S.wFilterCat===c.id?"active":""}" onclick="setState({wFilterCat:'${c.id}'})">${c.icon} ${c.label}</button>`).join("")}</div>
+  <div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;margin-bottom:14px">
+    <button class="pill ${S.wFilterStudent==="Бүгд"?"active":""}" onclick="setState({wFilterStudent:'Бүгд'})" style="white-space:nowrap">Бүх сурагч</button>
+    ${S.students.map(s=>`<button class="pill ${S.wFilterStudent==s.id?"active":""}" onclick="setState({wFilterStudent:${s.id}})" style="white-space:nowrap">${s.photo} ${esc(s.name.split(" ").slice(-1)[0])}</button>`).join("")}
+  </div>`:""}
+  ${allWorks.length===0?`<div class="empty"><div class="empty-icon">🎨</div><div class="empty-text">${myOnly?"Та одоогоор бүтээл нэмээгүй байна":"Бүтээл байхгүй байна"}</div>${canAdd?`<button class="btn-sm" onclick="openAddWork()">+ Бүтээл нэмэх</button>`:""}</div>`:`
+  <div class="port-grid">${allWorks.map(w=>{const s=S.students.find(x=>x.id==w.studentId),cat=getCat(w.category),vt=getWorkVotes(w.id),my=getMyVote(w.id);return`<div class="port-card" onclick="setState({viewWork:${w.id}})"><div class="port-img">${w.imageUrl?`<img src="${esc(w.imageUrl)}">`:(cat.icon)}</div><span class="cat-badge ${cat.cls}">${cat.icon} ${cat.label}</span><div class="vote-chip">${vt.count?`★${vt.avg}`:"☆"}</div><div class="port-body"><div class="port-title">${esc(w.title)}</div><div class="port-student">${esc(s?.name||"—")}</div><div class="port-meta">${vt.count?`${vt.count} санал${my?` · Минийх: ${my}★`:""}`:w.date}</div></div></div>`;}).join("")}</div>`}`;
+}
+
+// ══ MY PROFILE ══
+function renderMyProfile(){
+  const sid=myStudentId();if(!sid){doLogout();return"";}
+  const s=S.students.find(x=>x.id===sid);if(!s)return"";
+  const avg=getAvgGrade(sid),sc=getStudentScore(sid),rank=getLeaderboard().findIndex(x=>x.id===sid)+1;
+  return`
+  <div class="page-header"><div><div class="page-title">Профайл</div></div></div>
+  <div class="card">
+    <div class="profile-hero">
+      <div class="profile-av" onclick="openStudentPhotoUpload(${sid})">
+        ${s.photoUrl?`<img src="${esc(s.photoUrl)}">`:`<span>${s.photo}</span>`}
+        <div class="profile-av-ov">📷</div>
+      </div>
+      <div style="flex:1;min-width:0">
+        <div class="profile-name">${esc(s.name)}</div>
+        <div class="profile-class">${esc(s.grade)}</div>
+        <button onclick="openStudentPhotoUpload(${sid})" style="margin-top:8px;background:var(--cream2);border:1px solid var(--border);border-radius:6px;color:var(--warm-gray);cursor:pointer;padding:5px 10px;font-size:11px">📷 Зураг өөрчлөх</button>
+      </div>
+    </div>
+    <div class="info-grid">
+      ${[{l:"📱 Утас",v:s.phone||"—"},{l:"📧 Email",v:s.email||"—"},{l:"🎂 Төрсөн",v:s.birthdate||"—"},{l:"🏫 Анги",v:s.grade}].map(i=>`<div class="info-item"><div class="info-item-label">${i.l}</div><div class="info-item-val">${esc(String(i.v))}</div></div>`).join("")}
+    </div>
+  </div>
+  <div class="stats3">
+    <div class="stat3"><div class="stat3-val" style="color:${gradeColor(avg)}">${avg}%</div><div class="stat3-label">Дүн</div></div>
+    <div class="stat3"><div class="stat3-val" style="color:var(--teal)">${getStudentWorks(sid).length}</div><div class="stat3-label">Бүтээл</div></div>
+    <div class="stat3"><div class="stat3-val" style="color:var(--gold)">★${sc}</div><div class="stat3-label">#${rank}</div></div>
+  </div>
+  <div class="card">
+    <div class="card-title"><span>📚</span>Хичээлийн дүн</div>
+    ${SUBJECTS.map(sub=>{const g=S.grades[sid]?.[sub]||0;return`<div class="prog-row"><div class="prog-label">${sub}</div><div class="prog-track"><div class="prog-fill" style="width:${g}%;background:${gradeColor(g)}"></div></div><div class="prog-val" style="color:${gradeColor(g)}">${g}</div></div>`;}).join("")}
+  </div>
+  <div class="card">
+    <div class="card-title"><span>📅</span>7 хоногийн ирц</div>
+    <div class="week-grid">${RECENT.map(d=>{const st=S.att[sid]?.[d]||"absent";return`<div class="week-item"><div class="week-circle" style="background:${attBg(st)};border-color:${attColor(st)};color:${attColor(st)}">${st==="present"?"✓":st==="late"?"~":"✗"}</div><div class="week-lbl">${d.slice(5)}</div></div>`;}).join("")}</div>
+  </div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div class="card-title" style="margin:0"><span>🔒</span>Нууц үг солих</div>
+      <button class="btn-sm" style="font-size:12px;padding:7px 12px" onclick="setState({showEditPw:true,editPw:{old:'',pw1:'',pw2:''},authErr:''})">Солих</button>
+    </div>
+  </div>
+  <div style="text-align:center;padding:12px 0 24px">
+    <button onclick="doLogout()" style="background:var(--red-pale);border:1px solid rgba(163,48,32,.25);border-radius:10px;color:var(--red);cursor:pointer;padding:10px 24px;font-size:13px;font-weight:600">🚪 Гарах</button>
+  </div>`;
+}
+
+// ══ MODALS ══
+function renderAddStudentModal(){
+  if(!isAdmin()||!S.showAddStudent)return"";
+  const f=S.newStudent;
+  return`<div class="modal-bg" onclick="closeOuter(event)"><div class="modal-box">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Шинэ сурагч</div>
+    <label class="fl">Зураг</label>
+    <div class="photo-upload-area" onclick="document.getElementById('newStudentPhotoInput').click()">
+      ${f.photoUrl?`<img src="${esc(f.photoUrl)}" class="photo-preview">`:`<span style="font-size:48px;display:block;margin-bottom:8px">🧑‍🎓</span>`}
+      <div style="font-size:12px;color:var(--warm-gray)">${f.photoUrl?"Зураг өөрчлөх":"📷 Зураг оруулах"}</div>
+    </div>
+    <label class="fl">Нэр *</label>
+    <input class="fi" type="text" placeholder="Овог Нэр" value="${esc(f.name)}" oninput="S.newStudent.name=this.value">
+    <label class="fl">Анги *</label>
+    <select class="fi" onchange="S.newStudent.grade=this.value">${GRADE_CLASSES.map(g=>`<option value="${g}" ${f.grade===g?"selected":""}>${g}</option>`).join("")}</select>
+    <label class="fl">Төрсөн өдөр</label>
+    <input class="fi" type="date" value="${f.birthdate||""}" oninput="S.newStudent.birthdate=this.value">
+    <label class="fl">Утас</label>
+    <input class="fi" type="tel" placeholder="99001122" value="${esc(f.phone)}" oninput="S.newStudent.phone=this.value">
+    <label class="fl">Email</label>
+    <input class="fi" type="email" placeholder="student@email.com" value="${esc(f.email)}" oninput="S.newStudent.email=this.value">
+    <label class="fl">Нууц үг</label>
+    <input class="fi" type="text" placeholder="1234" value="${esc(f.password)}" oninput="S.newStudent.password=this.value">
+    <div class="modal-btns">
+      <button class="btn-ghost" onclick="setState({showAddStudent:false})">Болих</button>
+      <button class="btn-primary" style="flex:1" onclick="addStudent()">Нэмэх →</button>
+    </div>
+  </div></div>`;
+}
+
+function renderAddWorkModal(){
+  if(!S.showAddWork)return"";
+  const nw=S.newWork,sid=myStudentId(),curCat=getCat(nw.category);
+  return`<div class="modal-bg" onclick="closeOuter(event)"><div class="modal-box">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Бүтээл нэмэх</div>
+    <label class="fl">Бүтээлийн зураг</label>
+    <div class="photo-upload-area" onclick="document.getElementById('workPhotoInput').click()">
+      ${nw.imageUrl?`<img src="${esc(nw.imageUrl)}" class="photo-preview-rect">`:`<span style="font-size:36px;display:block;margin-bottom:8px">${curCat.icon}</span>`}
+      <div style="font-size:12px;color:var(--warm-gray)">${nw.imageUrl?"Зураг өөрчлөх":"📷 Зураг оруулах"}</div>
+    </div>
+    <label class="fl">Нэр *</label>
+    <input class="fi" type="text" placeholder="Бүтээлийн нэр" value="${esc(nw.title)}" oninput="S.newWork.title=this.value" autocomplete="off">
+    ${!sid?`<label class="fl">Сурагч *</label>
+    <select class="fi" onchange="S.newWork.studentId=this.value"><option value="">— Сурагч сонгох —</option>${S.students.map(s=>`<option value="${s.id}" ${nw.studentId==s.id?"selected":""}>${esc(s.name)}</option>`).join("")}</select>`:""}
+    <label class="fl">Ангилал</label>
+    <select class="fi" onchange="S.newWork.category=this.value;render()">${CATS.map(c=>`<option value="${c.id}" ${nw.category===c.id?"selected":""}>${c.icon} ${c.label}</option>`).join("")}</select>
+    <label class="fl">Огноо</label>
+    <input class="fi" type="date" value="${nw.date||today}" oninput="S.newWork.date=this.value">
+    <label class="fl">Тайлбар</label>
+    <textarea class="fi" placeholder="Тайлбар..." oninput="S.newWork.description=this.value">${esc(nw.description)}</textarea>
+    <div class="modal-btns">
+      <button class="btn-ghost" onclick="setState({showAddWork:false})">Болих</button>
+      <button class="btn-primary" style="flex:1" onclick="addWork()">Нэмэх →</button>
+    </div>
+  </div></div>`;
+}
+
+function renderWorkDetailModal(){
+  if(!S.viewWork)return"";
+  const w=S.works.find(x=>x.id===S.viewWork);if(!w)return"";
+  const s=S.students.find(x=>x.id==w.studentId),cat=getCat(w.category),vt=getWorkVotes(w.id),my=getMyVote(w.id);
+  const canDel=isAdmin()||(myStudentId()==w.studentId);
+  return`<div class="overlay" onclick="closeDetail(event)"><div class="work-detail">
+    ${w.imageUrl?`<img src="${esc(w.imageUrl)}" class="work-detail-img">`:`<div class="work-detail-placeholder">${cat.icon}</div>`}
+    <div class="work-detail-body">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:4px">
+        <div style="flex:1"><div style="font-family:var(--serif);font-size:22px;color:var(--ink)">${esc(w.title)}</div><span class="cat-badge ${cat.cls}" style="margin-top:6px;display:inline-block">${cat.icon} ${cat.label}</span></div>
+        ${canDel?`<button onclick="deleteWork(${w.id})" style="background:var(--red-pale);border:1px solid rgba(163,48,32,.25);border-radius:8px;color:var(--red);cursor:pointer;padding:8px 10px;font-size:13px;flex-shrink:0">🗑</button>`:""}
+      </div>
+      ${s?`<div style="display:flex;align-items:center;gap:10px;background:var(--cream);border-radius:var(--radius-sm);padding:10px 12px;margin:12px 0;border:1px solid var(--border)"><div class="s-avatar" style="width:34px;height:34px;font-size:20px;flex-shrink:0">${s.photoUrl?`<img src="${esc(s.photoUrl)}">`:(s.photo)}</div><div><div style="font-weight:600;font-size:14px">${esc(s.name)}</div><div style="font-size:11px;color:var(--warm-gray)">${esc(s.grade)}</div></div></div>`:""}
+      ${vt.count?`<div class="vote-result-box"><div class="vote-avg-num">★ ${vt.avg}</div><div class="vote-count-text">${vt.count} санал · Нийт: ${vt.total}</div></div>`:""}
+      <div class="vote-section-box">${renderStars(w.id,my)}</div>
+      ${w.description?`<div style="background:var(--cream);border-radius:var(--radius-sm);padding:12px;margin-bottom:12px;border:1px solid var(--border)"><div style="font-size:10px;color:var(--sand);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">Тайлбар</div><div style="font-size:14px;line-height:1.6;color:var(--charcoal)">${esc(w.description).replace(/\n/g,"<br>")}</div></div>`:""}
+      <div style="font-family:var(--mono);font-size:11px;color:var(--sand);text-align:center;margin-bottom:12px">${w.date}</div>
+      <button class="btn-ghost" style="width:100%;text-align:center" onclick="setState({viewWork:null})">Хаах</button>
+    </div>
+  </div></div>`;
+}
+
+function renderEditGradeModal(){
+  if(!isAdmin()||!S.editGrade)return"";
+  const s=S.students.find(x=>x.id===S.editGrade.studentId),cur=parseInt(S.gradeInput)||0;
+  return`<div class="modal-bg" onclick="closeOuter(event)"><div class="modal-box" style="max-width:320px">
+    <div class="modal-handle"></div>
+    <div class="modal-title" style="font-size:17px">Дүн засах</div>
+    <div style="font-size:13px;color:var(--warm-gray);margin-bottom:16px">${esc(s?.name||"")} — ${esc(S.editGrade.subject)}</div>
+    <input type="number" min="0" max="100" class="fi" style="font-size:26px;text-align:center;font-weight:700;border-color:var(--rust)" value="${S.gradeInput}" oninput="S.gradeInput=this.value;render()">
+    <div style="display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px;justify-content:center">
+      ${[60,65,70,75,80,85,90,95,100].map(v=>`<button onclick="setState({gradeInput:'${v}'})" style="padding:6px 10px;border-radius:6px;border:1.5px solid ${cur===v?gradeColor(v):"var(--border)"};background:${cur===v?gradeColor(v)+"18":"var(--cream)"};color:${gradeColor(v)};cursor:pointer;font-size:12px;font-family:var(--mono);font-weight:600">${v}</button>`).join("")}
+    </div>
+    <div class="modal-btns">
+      <button class="btn-ghost" onclick="setState({editGrade:null})">Болих</button>
+      <button class="btn-primary" style="flex:1" onclick="saveGrade()">Хадгалах →</button>
+    </div>
+  </div></div>`;
+}
+
+function renderEditPwModal(){
+  if(!S.showEditPw)return"";
+  const pw=S.editPw;
+  return`<div class="modal-bg" onclick="closeOuter(event)"><div class="modal-box" style="max-width:340px">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Нууц үг солих</div>
+    <label class="fl">Хуучин нууц үг</label>
+    <input class="fi" type="password" placeholder="••••" value="${esc(pw.old)}" oninput="S.editPw.old=this.value">
+    <label class="fl">Шинэ нууц үг</label>
+    <input class="fi" type="password" placeholder="••••" value="${esc(pw.pw1)}" oninput="S.editPw.pw1=this.value">
+    <label class="fl">Шинэ нууц үг давтах</label>
+    <input class="fi" type="password" placeholder="••••" value="${esc(pw.pw2)}" oninput="S.editPw.pw2=this.value" onkeydown="if(event.key==='Enter')changePassword()">
+    ${S.authErr?`<div class="err-box">⚠️ ${esc(S.authErr)}</div>`:""}
+    <div class="modal-btns">
+      <button class="btn-ghost" onclick="setState({showEditPw:false,authErr:''})">Болих</button>
+      <button class="btn-primary" style="flex:1" onclick="changePassword()">Хадгалах →</button>
+    </div>
+  </div></div>`;
+}
+
+// ══ MAIN RENDER ══
+function render(){
+  if(!S.currentUser){document.getElementById("app").innerHTML=renderLogin();return;}
+  let content="";
+  if(S.tab==="dashboard")     content=renderDashboard();
+  else if(S.tab==="students") content=renderStudents();
+  else if(S.tab==="profile")  content=renderProfile();
+  else if(S.tab==="attendance")content=renderAttendance();
+  else if(S.tab==="grades")   content=renderGrades();
+  else if(S.tab==="works")    content=renderWorks(false);
+  else if(S.tab==="myworks")  content=renderWorks(true);
+  else if(S.tab==="myprofile")content=renderMyProfile();
+  document.getElementById("app").innerHTML=`<div class="app-wrap">${renderHeader()}${renderNav()}<div class="content">${content}</div></div>${renderAddStudentModal()}${renderAddWorkModal()}${renderWorkDetailModal()}${renderEditGradeModal()}${renderEditPwModal()}`;
+}
+
+// ══ GLOBAL HANDLERS ══
+window.setState=setState; window.setTab=setTab;
+window.doLogin=doLogin; window.doRegister=doRegister; window.doLogout=doLogout;
+window.changePassword=changePassword;
+window.toggleAtt=toggleAtt; window.addStudent=addStudent; window.saveGrade=saveGrade;
+window.deleteStudent=deleteStudent; window.addWork=addWork; window.deleteWork=deleteWork;
+window.submitVote=submitVote;
+window.openProfile=id=>{const s=S.students.find(x=>x.id===id);if(s)setState({selectedStudent:s,tab:"profile"});};
+window.openEditGrade=(sid,sub,val)=>setState({editGrade:{studentId:sid,subject:sub},gradeInput:String(val)});
+window.openAddWork=()=>{const sid=myStudentId();if(!(isAdmin()||sid!=null))return;S.newWork={title:"",studentId:sid||"",category:"design",description:"",date:today,imageUrl:""};setState({showAddWork:true});};
+window.openAddWorkFor=sid=>{const me=myStudentId();if(!(isAdmin()||(me!=null&&me===sid)))return;S.newWork={title:"",studentId:sid,category:"design",description:"",date:today,imageUrl:""};setState({showAddWork:true});};
+window.closeOuter=e=>{if(e.target.classList.contains("modal-bg"))setState({showAddStudent:false,showAddWork:false,editGrade:null,showEditPw:false,authErr:""}); };
+window.closeDetail=e=>{if(e.target.classList.contains("overlay"))setState({viewWork:null});};
+
+initApp();
+</script>
+</body>
+</html>
